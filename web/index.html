@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Zappiamo Management">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Zappiamo MGMT">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Zappiamo MGMT</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+
+  <script>
+  // Force service worker update on new deployments
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(regs) {
+      regs.forEach(function(r) { r.update(); });
+    });
+  }
+
+  // Auto-update: check version.json periodically and on tab focus.
+  // Shows a visible banner when a new version is available.
+  (function(){
+    var loaded=null;
+    var bannerShown=false;
+
+    function clearCachesAndReload(){
+      if('caches' in window){
+        caches.keys().then(function(names){
+          return Promise.all(names.map(function(n){return caches.delete(n)}));
+        }).then(function(){
+          window.location.href=window.location.pathname+'?v='+Date.now();
+        });
+      } else {
+        window.location.href=window.location.pathname+'?v='+Date.now();
+      }
+    }
+
+    function showUpdateBanner(newVersion){
+      if(bannerShown) return;
+      bannerShown=true;
+      var banner=document.createElement('div');
+      banner.id='zappiamo-update-banner';
+      banner.style.cssText='position:fixed;top:0;left:0;right:0;z-index:999999;'+
+        'background:linear-gradient(135deg,#1565C0,#0D47A1);color:#fff;'+
+        'padding:12px 20px;display:flex;align-items:center;justify-content:center;gap:16px;'+
+        'font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;'+
+        'font-size:14px;box-shadow:0 2px 12px rgba(0,0,0,.3);'+
+        'animation:slideDown .4s ease-out';
+      banner.innerHTML='<span style="display:flex;align-items:center;gap:8px">'+
+        '<svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#2ECC71" stroke-width="2"/><path d="M6 10l3 3 5-5" stroke="#2ECC71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'+
+        'Nuova versione disponibile ('+newVersion+')</span>'+
+        '<button id="zappiamo-update-btn" style="background:#2ECC71;color:#fff;border:none;'+
+        'padding:6px 20px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;'+
+        'transition:background .2s">Aggiorna ora</button>';
+      var style=document.createElement('style');
+      style.textContent='@keyframes slideDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}'+
+        '#zappiamo-update-btn:hover{background:#27ae60}';
+      document.head.appendChild(style);
+      document.body.appendChild(banner);
+      document.getElementById('zappiamo-update-btn').addEventListener('click',clearCachesAndReload);
+      // Auto-reload after 30 seconds if user doesn't click
+      setTimeout(clearCachesAndReload,30000);
+    }
+
+    function check(){
+      fetch('/version.json?t='+Date.now(),{cache:'no-store'})
+        .then(function(r){return r.json()})
+        .then(function(d){
+          if(!loaded){loaded=d.version;return}
+          if(d.version && d.version!==loaded){
+            console.log('[Zappiamo] New version detected: '+d.version+' (was '+loaded+')');
+            showUpdateBanner(d.version);
+          }
+        }).catch(function(){});
+    }
+
+    // Check on first load
+    check();
+    // Check every 2 minutes
+    setInterval(check,2*60*1000);
+    // Check when user tabs back
+    document.addEventListener('visibilitychange',function(){
+      if(!document.hidden) check();
+    });
+  })();
+  </script>
+</body>
+</html>

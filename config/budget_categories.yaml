@@ -1,0 +1,77 @@
+categories:
+  revenue:
+    - id: ricavi_d2c
+      label: "D2C Revenue"
+      ceCode: A1
+    - id: ricavi_b2b
+      label: "B2B Revenue"
+      ceCode: A1
+    - id: altri_ricavi
+      label: "Other Revenue"
+      ceCode: A5
+
+  variableCosts:
+    - id: costo_prodotto
+      label: "Cost of Goods Sold"
+      ceCode: B6
+    - id: logistica_spedizioni
+      label: "Logistics & Shipping"
+      ceCode: B7
+
+  fixedCosts:
+    - id: sviluppo_tech
+      label: "Tech Development"
+      ceCode: B7
+    - id: marketing_acquisizione
+      label: "Marketing & Acquisition"
+      ceCode: B7
+    - id: team_personale
+      label: "Team & Personnel"
+      ceCode: B9
+    - id: advisory_partnership
+      label: "Advisory & Partnerships"
+      ceCode: B7
+    - id: legale_admin
+      label: "Legal & Admin"
+      ceCode: B14
+    - id: saas_hosting
+      label: "SaaS & Hosting"
+      ceCode: B14
+    - id: collaborazioni
+      label: "Contractors"
+      ceCode: B14
+    - id: ammortamenti
+      label: "Depreciation"
+      ceCode: B10
+    - id: accantonamenti
+      label: "Provisions"
+      ceCode: B12
+    - id: spese_generali
+      label: "General Expenses"
+      ceCode: B14
+
+  financial:
+    - id: proventi_finanziari
+      label: "Financial Income"
+      ceCode: C15
+    - id: oneri_finanziari
+      label: "Financial Expenses"
+      ceCode: C17
+
+  taxes:
+    - id: imposte
+      label: "Income Taxes"
+      ceCode: "22"
+
+ceCodeLabels:
+  A1: "A.1) Revenue from sales and services"
+  A5: "A.5) Other revenue and income"
+  B6: "B.6) Raw materials and consumables"
+  B7: "B.7) Services"
+  B9: "B.9) Personnel costs"
+  B10: "B.10) Depreciation and amortization"
+  B12: "B.12) Provisions for risks"
+  B14: "B.14) Other operating expenses"
+  C15: "C.15) Income from investments"
+  C17: "C.17) Interest and other financial charges"
+  "22": "22) Income taxes"

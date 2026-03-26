@@ -1,0 +1,39 @@
+app:
+  name: "MGMT"
+  shortName: "MGMT"
+  title: "MGMT Portal"
+  version: "1.0.0"
+
+brand:
+  icon: "rocket_launch"
+  iconBackgroundColor: "0xFF1565C0"
+  accentColor: "0xFFFF8F00"
+
+colors:
+  primary: "0xFF2D6A4F"
+  primaryLight: "0xFF52B788"
+  primaryDark: "0xFF1B4332"
+  secondary: "0xFFD4A373"
+  secondaryLight: "0xFFE9C46A"
+  secondaryDark: "0xFFA68A64"
+  accent: "0xFFE63946"
+  background: "0xFFF8F6F0"
+  surface: "0xFFFFFFFF"
+  surfaceVariant: "0xFFF0EDE5"
+  onSurface: "0xFF1A1A1A"
+  onSurfaceVariant: "0xFF6B6B6B"
+  success: "0xFF40916C"
+  warning: "0xFFE9C46A"
+  error: "0xFFE63946"
+  info: "0xFF457B9D"
+  darkBackground: "0xFF1A1A2E"
+  darkSurface: "0xFF232340"
+  darkSurfaceVariant: "0xFF2D2D4A"
+  sidebarGradientStart: "0xFF2D6A4F"
+  sidebarGradientEnd: "0xFF245A42"
+
+pdf:
+  brandName: "Your Fund"
+  navyHex: "#0C1B33"
+  goldHex: "#D4952A"
+  creamHex: "#F8F6F1"

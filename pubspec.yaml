@@ -1,0 +1,67 @@
+name: mgmt_template
+description: "MGMT Template - Configurable ERP & Investor Relations Portal"
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.4
+
+dependencies:
+  cupertino_icons: ^1.0.8
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^3.0.3
+
+  # Navigation
+  go_router: ^16.2.5
+
+  # Backend
+  supabase_flutter: ^2.5.5
+
+  # UI
+  google_fonts: ^8.0.2
+  fl_chart: ^0.69.0
+  shimmer: ^3.0.0
+  cached_network_image: ^3.4.1
+  percent_indicator: ^4.2.3
+
+  # PDF generation
+  pdf: ^3.11.3
+  printing: ^5.14.2
+
+  # Config
+  yaml: ^3.1.2
+
+  # Utils
+  flutter_dotenv: ^6.0.0
+  intl: ^0.20.2
+  logger: ^2.6.2
+  url_launcher: ^6.2.5
+  shared_preferences: ^2.2.2
+
+  # Firebase
+  firebase_core: ^3.12.0
+  firebase_analytics: ^11.6.0
+  excel: ^4.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  test: ^1.26.2
+  very_good_analysis: ^10.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - config/
+    - assets/env/.env.dev
+    - assets/env/.env.prod
+    - assets/logo/
+    - assets/images/
+    - assets/fonts/

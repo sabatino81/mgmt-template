@@ -1,0 +1,7 @@
+company:
+  id: "my-company"
+  defaultLocale: en
+  supportedLocales: [en, it, de, fr, es]
+  fiscalYearStart: "01-01"
+  currency: EUR
+  initialCash: 500000

@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "supabase_zappando": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@supabase/mcp-server-supabase@latest",
+        "--project-ref",
+        "yprakvkupnlsxpbjtivc",
+        "--access-token",
+        "sbp_ebdf5f11292852559b50f379467b59a75fa36afe"
+      ]
+    },
+    "mgmt_generator": {
+      "command": "node",
+      "args": [".mcp/mgmt-generator/server.js"]
+    }
+  }
+}
